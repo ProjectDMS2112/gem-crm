@@ -16,6 +16,10 @@ const tablesWithoutDomainData = new Set([
   "pending_message_statuses",
 ]);
 
+// deal_id is NOT NULL and references deals, so a row here cannot exist
+// without a deals row, and redeem_invitation already checks deals.
+const coveredByDeals = new Set(["lead_attribution", "deal_events"]);
+
 function accountScopedTables(): Set<string> {
   const tables = new Set<string>();
   const accountForeignKey = /\baccount_id\s+uuid\b[^,;]*references\s+(?:public\.)?accounts\s*\(\s*id\s*\)/i;
@@ -52,7 +56,7 @@ describe("redeem_invitation migration", () => {
 
   it("checks every account-scoped table for data before deleting the old account", () => {
     const missing = [...accountScopedTables()]
-      .filter((table) => !tablesWithoutDomainData.has(table))
+      .filter((table) => !tablesWithoutDomainData.has(table) && !coveredByDeals.has(table))
       .filter((table) => !new RegExp(`from\\s+${table}\\s+where\\s+account_id\\s*=\\s*v_old_account_id`, "i").test(body));
     expect(missing).toEqual([]);
   });

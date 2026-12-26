@@ -19,6 +19,8 @@
   "Sidebar": {
     "title": "Plantilla de CRM para WhatsApp",
     "primaryNav": "Principal",
+    "leads": "Leads",
+    "todo": "To-do",
     "dashboard": "Panel",
     "inbox": "Bandeja de entrada",
     "notifications": "Notificaciones",
@@ -44,6 +46,8 @@
     "menuSignOut": "Cerrar sesión"
   },
   "Header": {
+    "leads": "Leads",
+    "todo": "To-do",
     "dashboard": "Panel",
     "inbox": "Bandeja de entrada",
     "notifications": "Notificaciones",

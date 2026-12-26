@@ -11,8 +11,10 @@ import {
   Bell,
   Bot,
   Crown,
+  Gem,
   GitBranch,
   LayoutDashboard,
+  ListTodo,
   LogOut,
   MessageSquare,
   Radio,
@@ -87,18 +89,22 @@ interface NavItem {
    * Purely informational — doesn't affect routing or access.
    */
   beta?: boolean;
+  /** Hidden from agents, who only need leads, to-dos and chats. */
+  managerOnly?: boolean;
 }
 
 const navItems: NavItem[] = [
-  { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
+  { href: "/leads", labelKey: "leads", icon: Gem },
+  { href: "/todo", labelKey: "todo", icon: ListTodo },
+  { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard, managerOnly: true },
   { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
   { href: "/notifications", labelKey: "notifications", icon: Bell },
   { href: "/contacts", labelKey: "contacts", icon: Users },
-  { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
-  { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
-  { href: "/automations", labelKey: "automations", icon: Zap },
-  { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
-  { href: "/agents", labelKey: "aiAgents", icon: Bot },
+  { href: "/pipelines", labelKey: "pipelines", icon: GitBranch, managerOnly: true },
+  { href: "/broadcasts", labelKey: "broadcasts", icon: Radio, managerOnly: true },
+  { href: "/automations", labelKey: "automations", icon: Zap, managerOnly: true },
+  { href: "/flows", labelKey: "flows", icon: Workflow, beta: true, managerOnly: true },
+  { href: "/agents", labelKey: "aiAgents", icon: Bot, managerOnly: true },
 ];
 
 const bottomNavItems = [
@@ -192,7 +198,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
               <MessageSquare className="h-4 w-4" />
             </div>
             <span className="text-sm font-semibold text-foreground">
-              {t("title")}
+              {process.env.NEXT_PUBLIC_BRAND_NAME || t("title")}
             </span>
           </Link>
           <button
@@ -208,7 +214,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         {/* Main navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-4">
           <ul className="flex flex-col gap-1">
-            {navItems.map((item) => {
+            {navItems.filter((item) => !(item.managerOnly && accountRole === "agent")).map((item) => {
               const isActive =
                 pathname === item.href ||
                 (item.href !== "/dashboard" && pathname.startsWith(item.href));
