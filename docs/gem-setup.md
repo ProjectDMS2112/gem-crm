@@ -7,7 +7,7 @@ Mumbai region).
    `cd gem-crm`, `git switch gem/leads-launch-minimum`, then `npm ci`.
 2. **Build the database.** `npx supabase login`, then
    `npx supabase link --project-ref YOUR_REF`, then `npx supabase db push`.
-   This runs every file in `supabase/migrations` in order; ours is `071_gem_leads.sql`.
+   This runs every file in `supabase/migrations` in order; ours start at `071_gem_leads.sql`.
 3. **Fill in the settings.** Copy `.env.example` to `.env.local` and fill in the
    Supabase values and `ENCRYPTION_KEY`. Never share or commit `.env.local`.
 4. **Start it.** `npm run dev`, open http://localhost:3000 and sign up. The first
@@ -29,7 +29,7 @@ Mumbai region).
 - A second enquiry from the same number joins the open lead.
 - Website leads go to the agent with the fewest open leads.
 - An open lead can't be saved without a next step.
-- "No answer" retries in 3 hours; after 3 tries the lead closes as unreachable.
+- "No answer" retries in 2 hours; after 3 tries the lead closes as unreachable.
 - Showing stones lifts the score to at least 4, a payment link to 5.
 
 ## What the website form sends

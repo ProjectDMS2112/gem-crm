@@ -43,7 +43,7 @@ BEGIN
 
   PERFORM log_lead_activity(d, 'no_answer');
   SELECT * INTO row_ FROM deals WHERE id = d;
-  ASSERT row_.no_answer_count = 1 AND row_.next_follow_up_at > now() + interval '2 hours', 'no answer sets a retry';
+  ASSERT row_.no_answer_count = 1 AND row_.next_follow_up_at = now() + interval '2 hours', 'no answer retries in 2 hours';
   ASSERT row_.first_response_at IS NOT NULL, 'first response stamped';
 
   PERFORM log_lead_activity(d, 'spoke', 'Wants Ceylon', now() + interval '1 day', 'Send video');

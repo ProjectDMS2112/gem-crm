@@ -146,7 +146,7 @@ export function LogPanel({
             />
           </div>
           {missed && !nextAt && (
-            <p className="text-sm text-muted-foreground">Leave the time empty to try again in 3 hours.</p>
+            <p className="text-sm text-muted-foreground">Leave the time empty to try again in 2 hours.</p>
           )}
         </div>
       )}
